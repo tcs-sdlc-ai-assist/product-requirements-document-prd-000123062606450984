@@ -1,0 +1,163 @@
+/* ============================================================
+   Global Stylesheet — Margin Reading Tracker
+   Tailwind directives + base typography & form resets.
+   ============================================================ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  @import './tokens.css';
+
+  /* ---- Body ---- */
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans);
+    line-height: 1.6;
+  }
+
+  /* ---- Typography — modular scale ~1.25 ---- */
+  h1 {
+    @apply text-3xl font-semibold tracking-tight leading-tight;
+    /* ~1.953rem → 31.25px at 16px base */
+  }
+
+  h2 {
+    @apply text-2xl font-semibold tracking-tight leading-tight;
+    /* ~1.563rem → 25px */
+  }
+
+  h3 {
+    @apply text-xl font-medium leading-snug;
+    /* ~1.25rem → 20px */
+  }
+
+  h4 {
+    @apply text-lg font-medium leading-snug;
+    /* ~1.125rem → 18px */
+  }
+
+  p {
+    @apply leading-relaxed;
+    max-width: 75ch;
+  }
+
+  /* ---- Links ---- */
+  a {
+    @apply text-primary-600 hover:underline;
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+
+  .dark a {
+    @apply text-primary-400;
+  }
+
+  /* ---- Selection ---- */
+  ::selection {
+    @apply bg-primary-100 text-primary-900;
+  }
+
+  .dark ::selection {
+    @apply bg-primary-900 text-primary-100;
+  }
+
+  /* ---- Form controls — hairline border, clean focus ring ---- */
+  input,
+  select,
+  textarea {
+    @apply w-full rounded-sm border border-border bg-surface px-3 py-2
+      text-foreground placeholder:text-foreground-muted;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    transition:
+      border-color var(--duration-fast) var(--ease-out),
+      box-shadow var(--duration-fast) var(--ease-out);
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    @apply border-ring outline-none;
+    box-shadow: 0 0 0 2px var(--color-ring);
+  }
+
+  input:disabled,
+  select:disabled,
+  textarea:disabled {
+    @apply cursor-not-allowed opacity-50;
+  }
+
+  input[aria-invalid='true'],
+  select[aria-invalid='true'],
+  textarea[aria-invalid='true'] {
+    @apply border-error;
+  }
+
+  input[aria-invalid='true']:focus,
+  select[aria-invalid='true']:focus,
+  textarea[aria-invalid='true']:focus {
+    box-shadow: 0 0 0 2px var(--color-error);
+  }
+
+  textarea {
+    min-height: 5rem;
+    resize: vertical;
+  }
+
+  /* ---- Labels ---- */
+  label {
+    @apply mb-1 block text-sm font-medium text-foreground;
+  }
+
+  /* ---- Horizontal rule ---- */
+  hr {
+    @apply border-border;
+  }
+
+  /* ---- Code / pre ---- */
+  code {
+    font-family: var(--font-mono);
+    @apply rounded-sm bg-surface-raised px-1.5 py-0.5 text-sm;
+  }
+
+  pre {
+    font-family: var(--font-mono);
+    @apply overflow-x-auto rounded-sm bg-surface-raised p-4 text-sm leading-relaxed;
+  }
+
+  /* ---- Scrollbar (subtle, for webkit) ---- */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-pill bg-neutral-300;
+  }
+
+  .dark ::-webkit-scrollbar-thumb {
+    @apply bg-neutral-700;
+  }
+
+  /* ---- Focus-visible utility ---- */
+  *:focus-visible {
+    @apply outline-none;
+    box-shadow: 0 0 0 2px var(--color-ring);
+    border-radius: var(--radius-sm);
+  }
+}
+
+@layer components {
+  /* ---- Screen-reader only ---- */
+  .sr-only {
+    @apply absolute h-px w-px overflow-hidden whitespace-nowrap;
+    clip: rect(0, 0, 0, 0);
+    border-width: 0;
+  }
+}
